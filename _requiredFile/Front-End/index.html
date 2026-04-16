@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WowoClean - Sistem Logistik Limbah</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <style>
+      body {
+        font-family: "Quicksand", sans-serif;
+        background-color: #fdf6f5; /* Pink pastel sangat lembut */
+        color: #2d3748;
+      }
+
+      /* Styling Judul */
+      .dashboard-title {
+        font-weight: 700;
+        color: #439a86; /* Hijau Teal */
+        font-size: 2rem;
+      }
+
+      /* Styling Indikator Total Muatan */
+      .alert-info {
+        background-color: #ee6c7e; /* Coral Pink tajam */
+        color: white;
+        border: none;
+        border-radius: 24px; /* Sangat membulat */
+        padding: 12px 24px;
+        box-shadow: 0 8px 20px rgba(238, 108, 126, 0.3);
+      }
+
+      /* Modifikasi Komponen Kartu (Card) */
+      .card {
+        border: none;
+        border-radius: 28px;
+        background-color: #ffffff;
+        box-shadow: 0 12px 35px rgba(67, 154, 134, 0.08) !important;
+        transition: transform 0.2s ease;
+      }
+
+      /* Efek hover ringan pada kartu data */
+      #containerList .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card-title {
+        font-weight: 700;
+        color: #439a86;
+      }
+
+      /* Modifikasi Input Form */
+      .form-control,
+      .form-select {
+        border-radius: 16px;
+        border: 2px solid #e2e8f0;
+        padding: 12px 16px;
+        font-weight: 500;
+        background-color: #f8fafc;
+      }
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #439a86;
+        box-shadow: 0 0 0 0.25rem rgba(67, 154, 134, 0.15);
+        background-color: #ffffff;
+      }
+
+      /* Modifikasi Tombol (Pill Shape) */
+      .btn {
+        border-radius: 50rem;
+        font-weight: 700;
+        padding: 10px 20px;
+        border: none;
+        letter-spacing: 0.5px;
+      }
+
+      /* Tombol Simpan (Teal) */
+      .btn-primary {
+        background-color: #439a86;
+        color: white;
+        box-shadow: 0 6px 15px rgba(67, 154, 134, 0.3);
+      }
+      .btn-primary:hover {
+        background-color: #367a6a;
+      }
+
+      /* Override tombol yang di-generate oleh app.js agar ikut berganti tema */
+      .btn-warning {
+        background-color: #f6c042 !important; /* Mustard Yellow */
+        color: #fff !important;
+      }
+      .btn-danger {
+        background-color: #ee6c7e !important; /* Coral Pink */
+        color: #fff !important;
+      }
+      .badge {
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-weight: 700;
+      }
+      .bg-success {
+        background-color: #439a86 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container mt-5 mb-5">
+      <div
+        class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3"
+      >
+        <h2 class="dashboard-title mb-0">♻️ WowoClean</h2>
+        <div class="alert alert-info mb-0 fw-bold">
+          Total Muatan: <span id="totalMuatan" class="fs-5">0</span> kg
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <h5 class="card-title mb-4">Tambah Kontainer</h5>
+              <form id="containerForm">
+                <div class="mb-3">
+                  <label class="form-label text-muted fw-bold small"
+                    >Container ID</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="container_id"
+                    placeholder="Contoh: AB12345"
+                  />
+                  <div
+                    id="error-container_id"
+                    class="text-danger small mt-2 fw-bold"
+                  ></div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label text-muted fw-bold small"
+                    >Tipe Limbah</label
+                  >
+                  <select class="form-select" id="waste_type">
+                    <option value="Chemical">Chemical</option>
+                    <option value="Electronic">Electronic</option>
+                    <option value="Medical">Medical</option>
+                  </select>
+                  <div
+                    id="error-waste_type"
+                    class="text-danger small mt-2 fw-bold"
+                  ></div>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label text-muted fw-bold small"
+                    >Berat (Kg)</label
+                  >
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="weight_kg"
+                    placeholder="10 - 5000"
+                  />
+                  <div
+                    id="error-weight_kg"
+                    class="text-danger small mt-2 fw-bold"
+                  ></div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                  Simpan Data
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="row" id="containerList"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
